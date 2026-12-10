@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e9e7e8">
+    <meta name="description" content="A customizable dashboard for your day, calendar, tasks, and notes.">
+    <title>MyHomePage — Your day, at a glance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="topbar">
+        <div class="greeting">
+          <p class="today-date" id="today-date"></p>
+          <h1 id="clock" aria-label="Current time"></h1>
+        </div>
+        <div class="top-actions">
+          <div class="widget-menu-wrap">
+            <button class="add-widget" id="add-widget" aria-expanded="false" aria-controls="widget-menu"><span aria-hidden="true">＋</span> Add Widget</button>
+            <div class="widget-menu" id="widget-menu" hidden></div>
+          </div>
+        </div>
+        <div class="onboarding-tip" id="onboarding-tip" hidden>
+          <span>Get started here</span>
+          <svg viewBox="0 0 80 50" aria-hidden="true" focusable="false">
+            <path d="M4 44C29 44 41 8 70 8" />
+            <path d="m57 4 14 4-8 12" />
+          </svg>
+        </div>
+      </header>
+
+      <section class="widget-grid" id="widget-grid" aria-label="Your widgets">
+        <article class="widget weather-widget" data-widget="weather">
+          <div class="weather-image" aria-hidden="true"></div>
+          <div class="widget-content weather-content">
+            <div class="weather-top"><button class="location-button" id="weather-location" title="Set or change weather location">Set location <span aria-hidden="true">⌖</span></button><button class="widget-remove" aria-label="Remove weather widget">×</button></div>
+            <form class="weather-location-form" id="weather-location-form" hidden>
+              <label class="visually-hidden" for="weather-location-input">City for local weather</label>
+              <input id="weather-location-input" type="text" placeholder="Enter a city" autocomplete="address-level2" maxlength="100" required>
+              <button type="submit">Save</button>
+            </form>
+            <div class="weather-temp" id="weather-temp">--°</div>
+            <div class="weather-condition" id="weather-condition">Set a location</div>
+            <div class="weather-bottom" id="weather-details"></div>
+            <a class="weather-attribution" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather by Open-Meteo ↗</a>
+          </div>
+        </article>
+
+        <article class="widget calendar-widget" data-widget="calendar">
+          <div class="widget-heading calendar-heading" id="calendar-heading">
+            <h2 id="month-label"></h2>
+            <div class="calendar-controls"><button id="prev-month" aria-label="Previous month">‹</button><button id="next-month" aria-label="Next month">›</button><button id="calendar-return" class="calendar-return" hidden>Calendar</button><button class="widget-remove" aria-label="Remove calendar widget">×</button></div>
+          </div>
+          <div class="calendar-month-view" id="calendar-month-view">
+            <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Monthly calendar"></div>
+          </div>
+          <div class="calendar-day-view" id="calendar-day-view" hidden>
+            <div class="agenda" id="agenda"></div>
+          </div>
+        </article>
+
+        <article class="widget tasks-widget" data-widget="tasks">
+          <div class="widget-heading"><h2 id="tasks-heading">Today</h2><span class="task-count" id="task-count"></span><button class="widget-remove" aria-label="Remove tasks widget">×</button></div>
+          <section class="arrangements" id="arrangements" aria-label="Calendar arrangements" hidden>
+            <p class="arrangements-heading">Schedule</p>
+            <ul class="arrangement-list" id="arrangement-list"></ul>
+          </section>
+          <ul class="task-list" id="task-list"></ul>
+          <form class="inline-form" id="task-form"><input id="task-input" aria-label="New task" placeholder="Add a task…" maxlength="100"><button aria-label="Add task">＋</button></form>
+        </article>
+
+        <article class="widget notes-widget" data-widget="notes">
+          <div class="notes-banner"><h2><span class="heading-icon" aria-hidden="true">▤</span> Notes</h2><button class="widget-remove" aria-label="Remove notes widget">×</button></div>
+          <textarea id="notes" aria-label="Your notes" placeholder="Capture a thought, reminder, or idea…"></textarea>
+        </article>
+
+      </section>
+      <template id="photo-widget-template">
+        <article class="widget photos-widget">
+          <input class="photo-file-input" type="file" accept="image/*" hidden>
+          <button type="button" class="photo-picker">＋ Add a photo</button>
+          <img class="photo-image" alt="" hidden>
+          <button type="button" class="photo-widget-remove widget-remove" aria-label="Remove photo widget">×</button>
+          <p class="photo-status" role="status" hidden></p>
+        </article>
+      </template>
+      <p class="privacy-note">Drag a widget heading to move it, or drag its lower-right corner to resize. Your layout stays saved in this browser.</p>
+    </main>
+    <div class="dashboard-settings">
+      <section class="settings-panel" id="settings-panel" aria-labelledby="settings-title" hidden>
+        <h2 id="settings-title">Dashboard settings</h2>
+        <p class="settings-label">Widget movement</p>
+        <div class="movement-modes" role="group" aria-label="Widget movement mode">
+          <button type="button" data-movement-mode="free" aria-pressed="true">Free</button>
+          <button type="button" data-movement-mode="small-grid" aria-pressed="false">Small grid</button>
+          <button type="button" data-movement-mode="large-grid" aria-pressed="false">Large grid</button>
+        </div>
+        <label class="snap-setting"><input id="snap-widgets" type="checkbox"> Snap to nearby widgets</label>
+        <p class="settings-help">Small grid moves in 16px steps; large grid in 40px steps. Snapping aligns nearby edges.</p>
+        <div class="settings-divider"></div>
+        <p class="settings-label">Calendar</p>
+        <button type="button" class="settings-action" id="import-calendar-button">⇧ Import calendar (.ics)</button>
+        <input id="calendar-file" type="file" accept=".ics,text/calendar" hidden>
+        <p class="settings-help">Import events from an iCalendar file.</p>
+        <div class="settings-divider"></div>
+        <label class="settings-label" for="background-style">Page background</label>
+        <select id="background-style" class="background-style">
+          <option value="default">Soft gray</option>
+          <option value="warm">Warm sunrise</option>
+          <option value="ocean">Ocean blue</option>
+          <option value="forest">Soft green</option>
+          <option value="custom">Custom color</option>
+        </select>
+        <label class="custom-background-label" id="custom-background-label" for="custom-background-color" hidden>Choose a color <input id="custom-background-color" type="color" value="#e9e7e8"></label>
+        <div class="settings-divider"></div>
+        <button type="button" id="reset-dashboard" class="reset-dashboard">Reset everything</button>
+        <p class="settings-help reset-help">Clears saved dashboard data and returns to an empty start screen.</p>
+      </section>
+      <button type="button" id="settings-toggle" class="settings-toggle" aria-label="Dashboard settings" aria-expanded="false" aria-controls="settings-panel" title="Dashboard settings">⚙</button>
+    </div>
+  </body>
+</html>
